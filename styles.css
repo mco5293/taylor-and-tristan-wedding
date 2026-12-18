@@ -21,7 +21,7 @@
 
 /* Base and shared navigation */
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--masthead) + 10px); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 var(--font-body); min-height: 100svh; display: flex; flex-direction: column; }
 main { flex: 1; }
 a { color: inherit; text-underline-offset: 5px; -webkit-tap-highlight-color: transparent; }
@@ -35,18 +35,11 @@ p { max-width: 65ch; }
 .small { font-size: 14px; }
 .skip-link { position: absolute; top: -90px; left: 12px; z-index: 10; background: #fff; padding: 12px; }
 .skip-link:focus { top: 12px; }
-.site-header { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 25px; min-height: 83px; padding: 15px 4%; background: #d8e7f0; border-bottom: 2px solid transparent; border-image: var(--gold-shine) 1; }
-.site-header nav { display: flex; align-items: center; gap: 22px; }
-.site-header .header-mark { justify-self: start; }
-.site-header .nav-pages { justify-content: center; }
-.site-header .header-rsvp { justify-self: end; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-size: 12px; font-weight: 700; line-height: 1.4; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; }
-.site-header nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-size: 13px; letter-spacing: .8px; text-transform: uppercase; text-decoration: none; text-align: center; }
-.site-header nav a:hover, .site-header nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
-.header-mark { font: 28px var(--font-heading); text-decoration: none; white-space: nowrap; }
-.header-mark span, .monogram span { font-style: italic; color: var(--gold); margin: 0 3px; }
-.header-mark small { font-size: 18px; margin-left: 12px; }
-.nav-rsvp, .button, .rsvp-status { background: var(--button-gold); color: #30260e; border: 1px solid #a47b24; border-top-color: #f5e2a0; border-left-color: #ddbf68; border-radius: 5px; text-shadow: 0 1px 0 rgba(255,245,194,.5); box-shadow: inset 0 1px 0 rgba(255,253,224,.75), inset 0 -1px 0 rgba(110,77,14,.3), 0 3px 8px rgba(63,48,16,.1); }
-.nav-rsvp { padding: 10px 22px; }
+
+.monogram span { font-style: italic; color: var(--gold); margin: 0 3px; }
+
+.button, .rsvp-status { background: var(--button-gold); color: #30260e; border: 1px solid #a47b24; border-top-color: #f5e2a0; border-left-color: #ddbf68; border-radius: 5px; text-shadow: 0 1px 0 rgba(255,245,194,.5); box-shadow: inset 0 1px 0 rgba(255,253,224,.75), inset 0 -1px 0 rgba(110,77,14,.3), 0 3px 8px rgba(63,48,16,.1); }
+
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 49px; padding: 15px 26px; font-size: 14px; font-weight: 600; text-align: center; text-decoration: none; margin-top: 25px; }
 .button:hover, .nav-rsvp:hover { filter: brightness(1.05); }
 .section-wrap { max-width: 1200px; margin: auto; padding: 80px 40px; }
@@ -54,7 +47,7 @@ p { max-width: 65ch; }
 .section-heading .eyebrow { margin: 0; }
 
 /* Home photo and story */
-.hero { position: relative; display: flex; align-items: center; justify-content: center; height: calc(100svh - 83px); min-height: 700px; max-height: 980px; padding: 90px 24px; text-align: center; overflow: hidden; background: #182a39; isolation: isolate; }
+.hero { position: relative; display: flex; align-items: center; justify-content: center; height: calc(100svh - var(--masthead)); min-height: 700px; max-height: 980px; padding: 90px 24px; text-align: center; overflow: hidden; background: #182a39; isolation: isolate; }
 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 43%; transform: scale(1.16); z-index: -3; }
 .hero-shade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(13,28,40,.35), rgba(13,28,40,.55) 40%, rgba(13,28,40,.55) 60%, rgba(13,28,40,.45)); }
 .hero-content { position: relative; z-index: 2; width: 100%; max-width: 1200px; color: #fffdf4; text-shadow: 0 2px 16px #0009; }
@@ -469,19 +462,15 @@ body.wedding-day .day-lace-photo img {
   background: transparent;
 }
 
-/* SHARED DESIGN SETTINGS. Change floral opacity here for EVERY page. */
+/* Shared stationery settings */
 :root {
   --font-script: "Pinyon Script", cursive;
-  --floral-opacity: .55;
-  --floral-saturation: .76;
   --footer-background: #d8e7f0;
   --champagne: linear-gradient(135deg, #fffdf8, #f1e9dc);
 }
 img { max-width: 100%; }
 button { font: inherit; cursor: pointer; }
 a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-.site-header nav a { font-size: 14px; }
-.site-header .header-rsvp { font-size: 13px; }
 
 /* Open calligraphy titles. No white panel, border, or box behind the words. */
 .page-heading { position: relative; isolation: isolate; overflow: hidden; padding: 50px 24px 58px; text-align: center; background: linear-gradient(120deg,#edf3f6,#e3edf3); border-bottom: 1px solid var(--line); }
@@ -492,29 +481,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .faq-title-frame h1 { font-family: var(--font-heading); font-size: clamp(64px,8vw,100px); font-weight: 500; letter-spacing: .06em; }
 .story-title-frame { margin-bottom: 44px; }
 
-/* Flowers: one opacity/filter for headings and decorative sections alike.
-   Gradient masks let arrangements fade into the page rather than stop abruptly. */
-.floral-scene, .party-group { position: relative; isolation: isolate; overflow: hidden; }
-.floral-scene > section, .party-group > .section-wrap { position: relative; z-index: 1; }
-.page-heading::before, .page-heading::after, .floral-scene::before, .floral-scene::after, .party-group::before, .party-group::after, .day-corner-floral {
-  position: absolute; z-index: 0; pointer-events: none; user-select: none;
-  opacity: var(--floral-opacity); filter: saturate(var(--floral-saturation));
-}
-.page-heading::before, .page-heading::after, .floral-scene::before, .floral-scene::after, .party-group::before, .party-group::after {
-  content: ""; background-repeat: no-repeat; background-size: contain;
-}
-.page-heading::before { width: 290px; height: 340px; top: -150px; left: -75px; background-image: url("./assets/floral-bouquet.png"); transform: rotate(135deg); mask-image: linear-gradient(0deg,transparent,#000 55%); -webkit-mask-image: linear-gradient(0deg,transparent,#000 55%); }
-.page-heading::after { width: 250px; height: 330px; bottom: -165px; right: -65px; background-image: url("./assets/floral-spray.png"); transform: rotate(-28deg); mask-image: linear-gradient(0deg,#000 25%,transparent); -webkit-mask-image: linear-gradient(0deg,#000 25%,transparent); }
-.floral-scene::before, .party-group::before { top: -65px; left: -125px; width: 285px; height: 390px; background-image: url("./assets/floral-spray.png"); transform: rotate(-28deg); mask-image: linear-gradient(135deg,#000 25%,transparent 85%); -webkit-mask-image: linear-gradient(135deg,#000 25%,transparent 85%); }
-.floral-scene::after, .party-group::after { bottom: -125px; right: -100px; width: 320px; height: 430px; background-image: url("./assets/floral-bouquet.png"); transform: rotate(-20deg); mask-image: linear-gradient(315deg,#000 30%,transparent 85%); -webkit-mask-image: linear-gradient(315deg,#000 30%,transparent 85%); }
-.floral-scene-reverse::before, .groomsmen-group::before { left: auto; right: -125px; transform: scaleX(-1) rotate(-28deg); }
-.floral-scene-reverse::after, .groomsmen-group::after { right: auto; left: -100px; transform: scaleX(-1) rotate(-20deg); }
-.wedding-party-page .floral-scene::before, .wedding-party-page .floral-scene::after { content: none; }
-.day-corner-floral { display: block; width: clamp(220px,28vw,410px); height: auto; mask-image: radial-gradient(ellipse at center,#000 30%,transparent 75%); -webkit-mask-image: radial-gradient(ellipse at center,#000 30%,transparent 75%); }
-.day-corner-top-left { top: -65px; left: -75px; }
-
-.day-corner-bottom-left { bottom: -60px; left: -80px; transform: rotate(12deg); }
-.day-corner-bottom-right { bottom: -60px; right: -80px; transform: scaleX(-1) rotate(12deg); }
+.paper-section, .party-group { position: relative; isolation: isolate; overflow: hidden; }
+.paper-section > section, .party-group > .section-wrap { position: relative; z-index: 1; }
 
 /* Wedding party. Two equal rows of five; five rows of two on smaller screens. */
 .party-section { background: transparent; }
@@ -573,13 +541,11 @@ body.wedding-day .day-lace-photo { filter: drop-shadow(0 3px 5px #263e5038); }
 .rsvp .small { font-size: 13px; }
 .shimmer-gold { color: #86651b; }
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .shimmer-gold, .home-page .hero h1 em, .home-page .hero-date, .home-page .hero-bottom, .home-page .signature {
+  .home-page .signature {
     background: linear-gradient(110deg,#73500f 0%,#aa7f24 32%,#ddbf61 46%,#fff0ab 50%,#bb902e 54%,#73500f 72%,#aa7f24 100%);
     background-size: 220% 100%; background-clip: text; -webkit-background-clip: text; color: transparent; text-shadow: none;
   }
-  .shimmer-gold { animation: gold-shimmer 7s ease-in-out infinite; }
 }
-@keyframes gold-shimmer { 0%,100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 
 /* Gallery: keep natural image proportions and even gaps. */
 .gallery-intro { margin: 0 auto 36px; text-align: center; color: var(--muted); }
@@ -601,8 +567,7 @@ footer p span { margin: 0 10px; }
 .error-page main { width: min(100%,800px); margin: auto; padding: 100px 24px; text-align: center; }
 .error-page main p { margin: 24px auto; }
 
-/* One fade system for headings, content, and real photographs.
-   Decorative florals are deliberately excluded so animations never change opacity. */
+/* One fade system for headings, content, and photographs. */
 .fade-in-ready { opacity: 0; translate: 0 14px; transition: opacity .8s ease var(--fade-delay,0ms), translate .8s ease var(--fade-delay,0ms); }
 .fade-in-ready.is-visible { opacity: 1; translate: 0 0; }
 .photo-frame, .gallery-tile img, .look-card img, .hotel-gallery img { transition: transform .45s ease; }
@@ -612,13 +577,7 @@ footer p span { margin: 0 10px; }
 }
 
 /* RESPONSIVE LAYOUTS */
-@media (max-width:1250px) {
-  .site-header { grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "brand rsvp" "pages pages"; gap: 8px 16px; padding: 12px 20px; }
-  .site-header .header-mark { grid-area: brand; }
-  .site-header .header-rsvp { grid-area: rsvp; }
-  .site-header .nav-pages { grid-area: pages; width: 100%; flex-wrap: wrap; gap: 4px 22px; }
-  .site-header .nav-pages a { min-height: 36px; font-size: 13px; }
-}
+
 @media (max-width:1050px) {
   .party-grid { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 720px; gap: 40px 30px; }
   .attendants-grid { max-width: 520px; }
@@ -629,18 +588,10 @@ footer p span { margin: 0 10px; }
   .story-side > p:not(.story-kicker) { max-width: 46ch; font-size: 16px; }
 }
 @media (max-width:760px) {
-  html { scroll-padding-top: 175px; }
+
   .section-wrap { padding: 60px 24px; }
   .page-heading { padding: 38px 20px 44px; }
   .page-title-frame h1, .page-title-frame h2 { font-size: clamp(52px,12vw,78px); }
-  .page-heading .page-title-frame { background: radial-gradient(ellipse at center,#edf3f6 10%,#edf3f6dd 45%,#edf3f600 75%); }
-  .page-title-frame h1, .page-title-frame h2, .page-title-frame p { text-shadow: 0 0 8px #edf3f6; }
-  .page-heading::before { width: 190px; height: 240px; left: -80px; top: -110px; }
-  .page-heading::after { width: 170px; height: 240px; right: -80px; bottom: -130px; }
-  .floral-scene::before, .party-group::before { width: 170px; height: 240px; left: -95px; top: -35px; }
-  .floral-scene::after, .party-group::after { width: 200px; height: 280px; right: -100px; bottom: -90px; }
-  .floral-scene-reverse::before, .groomsmen-group::before { left: auto; right: -95px; }
-  .floral-scene-reverse::after, .groomsmen-group::after { right: auto; left: -100px; }
   .hero { height: 680px; min-height: 620px; max-height: 850px; padding: 85px 18px; }
   .hero-photo { object-position: 49% 50%; }
   .hero-announcement { font-size: 18px; letter-spacing: 1px; }
@@ -673,11 +624,6 @@ footer p span { margin: 0 10px; }
   body.wedding-day .day-venue-layout, body.wedding-day .day-venue-layout-reversed { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "photo"; gap: 28px; }
   body.wedding-day .day-ivory-card { padding: 28px 24px; }
   body.wedding-day .day-lace-photo { border-width: 30px; }
-  .day-corner-floral { width: 230px; }
-  /* Keep the reception flowers BELOW the photograph on phones. */
-  .day-reception-section { padding-bottom: 105px; }
-  .day-reception-section > .day-corner-top-left { top: auto; bottom: -40px; left: -50px; }
-  .day-reception-section > .day-corner-bottom-right { display: none; }
   body.wedding-day .day-agenda { grid-template-columns: minmax(0,1fr); max-width: 420px; margin: 0 auto; }
   body.wedding-day .day-agenda li { display: block; padding: 0 0 32px 56px; text-align: left; }
   body.wedding-day .day-agenda li:last-child { padding-bottom: 0; }
@@ -688,12 +634,7 @@ footer p span { margin: 0 10px; }
   body.wedding-day .day-agenda p { margin-top: 8px; font-size: 13px; }
 }
 @media (max-width:600px) {
-  .site-header { padding: 10px 16px; }
-  .site-header .header-mark { font-size: 27px; }
-  .site-header .header-mark small { font-size: 15px; margin-left: 8px; }
-  .site-header .header-rsvp { min-height: 40px; padding: 9px 18px; }
-  .site-header .nav-pages { gap: 2px 14px; }
-  .site-header .nav-pages a { font-size: 12px; letter-spacing: .4px; }
+
   .countdown-band { gap: 18px; padding: 32px 16px; }
   .countdown-display { flex: 1 1 auto; padding-right: 18px; }
   .countdown-display strong { font-size: clamp(48px,12vw,72px); }
@@ -1017,3 +958,162 @@ footer p span { margin: 0 10px; }
     width: 40px;
   }
 }
+
+/* Stationery: a small, static paper tile and soft pools of skylight. */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.075' d='M0 0h150v150H0z'/%3E%3C/svg%3E");
+  --wash: radial-gradient(ellipse at 48% 30%, #fffdf8 0%, #f7faf9 29%, #e7f0f6 65%, #cbdfea 100%);
+  --lift: 0 2px 4px #263e5009, 0 14px 32px -14px #263e5038;
+}
+@supports (color: oklch(90% .02 235)) {
+  :root {
+    --wash: radial-gradient(ellipse at 48% 30% in oklch, #fffdf8, oklch(98% .006 235) 29%, oklch(95% .014 235) 65%, oklch(89% .032 235));
+  }
+}
+body { background-image: var(--grain); }
+
+.page-heading, body.wedding-day .day-title-section, .rsvp-page {
+  background-image: var(--grain), var(--wash);
+}
+.registry-card, .place-card, .look-card, .hotel-card { box-shadow: var(--lift); }
+.rsvp-inner { background: #fffdf8bf; box-shadow: 0 0 0 7px #ffffff55, var(--lift); }
+.hero-shade {
+  background: linear-gradient(#0d1c284d, #0d1c2899 42%, #0d1c2899 60%, #0d1c2873 78%, #0d1c28b8);
+}
+.hero-bottom, .hero-place { font-size: clamp(13px, 1.2vw, 16px); font-weight: 600; }
+.faq-answer, .registry-card p { font-size: 16px; }
+
+.nav-rsvp, .button, .hotel-apple-link, .photo-dialog button { white-space: nowrap; }
+.hotel-apple-link { min-height: 44px; }
+:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.hero-bottom:focus-visible { outline-color: white; box-shadow: 0 0 0 3px var(--ink); }
+
+/* One glint on arrival. Press feedback stays local to the control. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-rsvp, .button, .photo-dialog button, .hotel-apple-link {
+    transition: transform 160ms cubic-bezier(.2,.8,.3,1);
+  }
+  .nav-rsvp { position: relative; overflow: hidden; }
+  .nav-rsvp::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 7px;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 24%, #fff8d644 43%, #fffbeaaa 50%, #fff8d644 57%, transparent 76%);
+    transform: translateX(-100%);
+    animation: foil-pass 1050ms 650ms ease-in-out 1;
+  }
+  @keyframes foil-pass { to { transform: translateX(100%); } }
+  @media (hover: hover) {
+    :is(.nav-rsvp, .button, .hotel-apple-link):hover { transform: translateY(-2px); }
+  }
+  :is(.nav-rsvp, .button, .hotel-apple-link, .photo-dialog button):active { transform: scale(.97); }
+}
+
+@media (max-width: 760px) {
+
+  .hero { height: auto; min-height: max(450px, calc(100svh - var(--masthead))); max-height: none; }
+
+}
+
+/* A pair of fine wedding bands between tapered gold rules.
+   Keep the ornament in normal flow so long titles can wrap freely. */
+.page-heading::after, .story-title-frame::after, .rsvp-inner::before {
+  content: "";
+  display: block;
+  width: min(68%, 260px);
+  height: 26px;
+  margin: 22px auto 0;
+  --band: radial-gradient(circle, transparent 9px, #987435 9.6px, #d8b969 10.4px, transparent 11px);
+  --rule: linear-gradient(to right, transparent, #b6995d);
+  background:
+    var(--band) calc(50% - 7px) center / 24px 24px,
+    var(--band) calc(50% + 7px) center / 24px 24px,
+    var(--rule) left center / calc(50% - 29px) 1px,
+    linear-gradient(to left, transparent, #b6995d) right center / calc(50% - 29px) 1px;
+  background-repeat: no-repeat;
+}
+.rsvp-inner::before { margin: 0 auto 18px; }
+.paper-section {
+  background-image: radial-gradient(ellipse 70% 360px at 12% 0%, #b2cada36, transparent 90%);
+}
+.paper-section:nth-child(even) {
+  background-image: radial-gradient(ellipse 65% 390px at 95% 100%, #e8d6ad38, transparent 90%);
+}
+
+/* Centered wedding masthead */
+:root { --masthead: 123px; }
+.site-header {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; flex-direction: column; align-items: center;
+  border-top: 3px solid var(--ink); border-bottom: 1px solid #93723842;
+  background: #fffefa; box-shadow: 0 4px 18px #263e500d;
+  transition: transform 360ms cubic-bezier(.22,.7,.25,1);
+}
+.site-header.is-away:not(:has(:focus-visible)) { transform: translateY(calc(-100% - 20px)); }
+.site-header:has(:focus-visible) { transition: none; }
+.header-mark {
+  display: flex; align-items: center; height: 72px;
+  font: 600 42px/1 var(--font-heading); text-decoration: none;
+}
+.header-mark span { font: italic 400 .79em var(--font-heading); margin: 0 .07em; color: var(--gold); }
+.header-mark small {
+  margin-left: 17px; padding-left: 17px; border-left: 1px solid #c0a567;
+  font: 600 15px/1.45 var(--font-body); letter-spacing: .18em;
+}
+.nav-pages { display: flex; align-items: center; justify-content: center; gap: 0 clamp(15px,2.6vw,48px); flex-wrap: wrap; padding: 0 12px 3px; }
+.nav-pages a, .menu-toggle {
+  display: inline-flex; justify-content: center; align-items: center;
+  min-height: 44px; min-width: 44px; text-decoration: none;
+  font: 700 13px/1.3 var(--font-body); letter-spacing: .09em; text-transform: uppercase;
+}
+.menu-toggle { background: none; color: inherit; border: 0; }
+.menu-toggle[hidden] { display: none; }
+.nav-pages a { position: relative; }
+.nav-pages a::before {
+  content: ""; position: absolute; inset: auto 0 7px; height: 1px;
+  background: #a5823f; transform: scaleX(0); transition: transform 220ms ease;
+}
+.nav-pages a:is(:hover,:focus-visible,[aria-current],.nav-rsvp)::before { transform: scaleX(1); }
+.nav-rsvp { color: var(--gold); }
+@media (max-width: 1000px) {
+  :root { --masthead: 78px; }
+  .header-mark { height: 74px; font-size: 34px; }
+  .header-mark small { font-size: 13px; margin-left: 10px; padding-left: 10px; }
+  .menu-toggle { position: absolute; right: 2%; top: 15px; font-size: 12px; }
+  .menu-toggle[aria-expanded="false"]:not([hidden]) + nav { display: none; }
+  .nav-pages { display: grid; grid-template-columns: repeat(2,1fr); width: 100%; gap: 4px; padding: 8px 6px 16px; border-top: 1px solid #263e5017; max-height: calc(100svh - 78px); overflow-y: auto; }
+  .nav-pages a { justify-self: center; font-size: 12px; letter-spacing: .05em; }
+}
+@media (max-width: 360px) {
+  .header-mark { font-size: 29px; }
+  .header-mark small { letter-spacing: .09em; }
+}
+/* Pressed lettering with a soft cast shadow and a fine highlight. */
+.page-title-frame :is(h1,h2), .rsvp h1, body.wedding-day .day-script-heading {
+  color: #203d51;
+  text-shadow: 0 1px 0 #fff, 0 3px 5px #203d511a, 0 12px 22px #203d5126;
+}
+.page-title-frame :is(h1,h2), .rsvp h1 {
+  font: italic 500 clamp(54px,7.7vw,110px)/1.12 var(--font-heading);
+  letter-spacing: -.035em; text-wrap: balance;
+}
+.page-title-frame .swash { font: 400 1.12em/1.15 var(--font-script); letter-spacing: 0; }
+.faq-title-frame h1, .rsvp h1 { letter-spacing: .045em; }
+.page-title-frame > p { margin-top: 18px; font-size: clamp(16px,1.3vw,19px); color: var(--muted); }
+.page-heading, body.wedding-day .day-title-section {
+  padding-block: clamp(52px,6vw,94px);
+  box-shadow: inset 0 -12px 40px #536e8310, 0 8px 26px -20px #263e5066;
+}
+.hero h1 { font-weight: 500; text-shadow: 0 3px 7px #10263755, 0 12px 34px #10263799; }
+.hero h1 em { font: 400 1.05em var(--font-script); }
+.story-center-photo, .gallery-tile, .hotel-card, .look-card, img.party-portrait {
+  box-shadow: 0 2px 4px #203d5110, 0 10px 20px -8px #203d512b, 0 28px 54px -24px #203d5138;
+}
+.registry-card::before { content: none; }
+.registry-card { border: 1px solid #ae905750; border-radius: 8px; background: #fffefa; }
