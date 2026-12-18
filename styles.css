@@ -573,13 +573,11 @@ body.wedding-day .day-lace-photo { filter: drop-shadow(0 3px 5px #263e5038); }
 .rsvp .small { font-size: 13px; }
 .shimmer-gold { color: #86651b; }
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .shimmer-gold, .home-page .hero h1 em, .home-page .hero-date, .home-page .hero-bottom, .home-page .signature {
+  .home-page .signature {
     background: linear-gradient(110deg,#73500f 0%,#aa7f24 32%,#ddbf61 46%,#fff0ab 50%,#bb902e 54%,#73500f 72%,#aa7f24 100%);
     background-size: 220% 100%; background-clip: text; -webkit-background-clip: text; color: transparent; text-shadow: none;
   }
-  .shimmer-gold { animation: gold-shimmer 7s ease-in-out infinite; }
 }
-@keyframes gold-shimmer { 0%,100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 
 /* Gallery: keep natural image proportions and even gaps. */
 .gallery-intro { margin: 0 auto 36px; text-align: center; color: var(--muted); }
@@ -617,7 +615,7 @@ footer p span { margin: 0 10px; }
   .site-header .header-mark { grid-area: brand; }
   .site-header .header-rsvp { grid-area: rsvp; }
   .site-header .nav-pages { grid-area: pages; width: 100%; flex-wrap: wrap; gap: 4px 22px; }
-  .site-header .nav-pages a { min-height: 36px; font-size: 13px; }
+  .site-header .nav-pages a { min-height: 44px; font-size: 13px; }
 }
 @media (max-width:1050px) {
   .party-grid { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 720px; gap: 40px 30px; }
@@ -691,7 +689,7 @@ footer p span { margin: 0 10px; }
   .site-header { padding: 10px 16px; }
   .site-header .header-mark { font-size: 27px; }
   .site-header .header-mark small { font-size: 15px; margin-left: 8px; }
-  .site-header .header-rsvp { min-height: 40px; padding: 9px 18px; }
+  .site-header .header-rsvp { min-height: 44px; padding: 9px 18px; }
   .site-header .nav-pages { gap: 2px 14px; }
   .site-header .nav-pages a { font-size: 12px; letter-spacing: .4px; }
   .countdown-band { gap: 18px; padding: 32px 16px; }
@@ -1016,4 +1014,73 @@ footer p span { margin: 0 10px; }
   .stay-heading-label::after {
     width: 40px;
   }
+}
+
+/* Stationery: a small, static paper tile and soft pools of skylight. */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.075' d='M0 0h150v150H0z'/%3E%3C/svg%3E");
+  --wash: radial-gradient(ellipse at 48% 30%, #fffdf8 0%, #f7faf9 29%, #e7f0f6 65%, #cbdfea 100%);
+  --lift: 0 2px 4px #263e5009, 0 14px 32px -14px #263e5038;
+}
+@supports (color: oklch(90% .02 235)) {
+  :root {
+    --wash: radial-gradient(ellipse at 48% 30% in oklch, #fffdf8, oklch(98% .006 235) 29%, oklch(95% .014 235) 65%, oklch(89% .032 235));
+  }
+}
+body { background-image: var(--grain); }
+.site-header {
+  background-image: linear-gradient(115deg, #ffffff52, transparent 38%, #ffffff30 76%, transparent);
+  box-shadow: 0 4px 18px #263e5012;
+}
+.page-heading, body.wedding-day .day-title-section, .rsvp-page {
+  background-image: var(--grain), var(--wash);
+}
+.registry-card, .place-card, .look-card, .hotel-card { box-shadow: var(--lift); }
+.rsvp-inner { background: #fffdf8bf; box-shadow: 0 0 0 7px #ffffff55, var(--lift); }
+.hero-shade {
+  background: linear-gradient(#0d1c284d, #0d1c2899 42%, #0d1c2899 60%, #0d1c2873 78%, #0d1c28b8);
+}
+.hero-bottom, .hero-place { font-size: clamp(13px, 1.2vw, 16px); font-weight: 600; }
+.faq-answer, .registry-card p { font-size: 16px; }
+.site-header .nav-pages a, .header-mark { min-width: 44px; min-height: 44px; }
+.header-mark { display: inline-flex; align-items: center; }
+.site-header .nav-pages a { font-weight: 600; white-space: nowrap; }
+.nav-rsvp, .button, .hotel-apple-link, .photo-dialog button { white-space: nowrap; }
+.hotel-apple-link { min-height: 44px; }
+:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.hero-bottom:focus-visible { outline-color: white; box-shadow: 0 0 0 3px var(--ink); }
+
+/* One glint on arrival. Press feedback stays local to the control. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-rsvp, .button, .photo-dialog button, .hotel-apple-link {
+    transition: transform 160ms cubic-bezier(.2,.8,.3,1);
+  }
+  .nav-rsvp { position: relative; overflow: hidden; }
+  .nav-rsvp::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 24%, #fff8d644 43%, #fffbeaaa 50%, #fff8d644 57%, transparent 76%);
+    transform: translateX(-100%);
+    animation: foil-pass 1050ms 650ms ease-in-out 1;
+  }
+  @keyframes foil-pass { to { transform: translateX(100%); } }
+  @media (hover: hover) {
+    :is(.nav-rsvp, .button, .hotel-apple-link):hover { transform: translateY(-2px); }
+  }
+  :is(.nav-rsvp, .button, .hotel-apple-link, .photo-dialog button):active { transform: scale(.97); }
+}
+@media (max-width: 1250px) {
+  html { scroll-padding-top: 180px; }
+}
+@media (max-width: 760px) {
+  .site-header { position: relative; row-gap: 2px; }
+  html { scroll-padding-top: 12px; }
+  .hero { height: auto; min-height: max(450px, calc(100svh - 160px)); max-height: none; }
+  .site-header .nav-pages { column-gap: 16px; }
 }
