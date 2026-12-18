@@ -188,3 +188,56 @@ document.addEventListener("gallery-ready", initializeGalleryViewer);
     if (motionPreference.matches) items.forEach((item) => setOpen(item, states.get(item).desired));
   });
 })();
+
+/* Keep navigation available when scrolling up or using the keyboard. */
+(() => {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  const menu = header.querySelector('.menu-toggle');
+  const compact = matchMedia('(max-width: 1000px)');
+  let expanded = false;
+  function setMenu(open) {
+    expanded = open;
+    menu.setAttribute('aria-expanded', String(open));
+    menu.textContent = open ? 'Close' : 'Menu';
+    header.classList.remove('is-away');
+  }
+  function syncMenu() {
+    menu.hidden = !compact.matches;
+    setMenu(false);
+  }
+  syncMenu();
+  compact.addEventListener('change', syncMenu);
+  menu.addEventListener('click', () => setMenu(!expanded));
+  header.addEventListener('focusin', () => header.classList.remove('is-away'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && expanded) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  for (const type of ['click', 'focusin']) {
+    document.addEventListener(type, event => {
+      if (expanded && (!header.contains(event.target) ||
+          (type === 'click' && event.target.closest('a')))) setMenu(false);
+    });
+  }
+  let anchor = Math.max(0, scrollY);
+  let pending = false;
+  window.addEventListener('scroll', () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+      if (y < header.offsetHeight || expanded || header.querySelector(':focus-visible')) {
+        header.classList.remove('is-away');
+      } else if (Math.abs(y - anchor) < 10) {
+        return;
+      } else {
+        header.classList.toggle('is-away', y > anchor);
+      }
+      anchor = y;
+    });
+  }, { passive: true });
+})();

@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Lora:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
-  <link href="./styles.css?v=20261218-2" rel="stylesheet">  <script defer src="./script.js?v=20261010-1">
+  <link href="./styles.css?v=20261218-3" rel="stylesheet">  <script defer src="./script.js?v=20261218-3">
   </script>
  </head>
  <body>
@@ -27,42 +27,20 @@
   </a>
   <!-- SHARED NAVIGATION: This header appears in every HTML file. If you change a link or label, update all eight pages. -->
   <header class="site-header">
-   <a aria-label="Taylor and Tristan, home" class="header-mark" href="./index.html">
-    T
-    <span>
-     &amp;
-    </span>
-    T
-    <small>
-     07.24.27
-    </small>
+   <a class="header-mark" href="./index.html" aria-label="Taylor and Tristan, home">
+    T<span>&amp;</span>T<small>7.24.27</small>
    </a>
-   <nav aria-label="Wedding navigation" class="nav-pages">
-    <a href="./index.html#story">
-     Our Story
-    </a>
-    <a href="./the-day.html">
-     The Day
-    </a>
-    <a href="./wedding-party.html">
-     Wedding Party
-    </a>
-    <a href="./gallery.html">
-     Gallery
-    </a>
-    <a aria-current="page" href="./travel.html">
-     Travel
-    </a>
-    <a href="./registry.html">
-     Registry
-    </a>
-    <a href="./faq.html">
-     FAQ
-    </a>
+   <button class="menu-toggle" aria-controls="wedding-nav" aria-expanded="false" hidden>Menu</button>
+   <nav id="wedding-nav" aria-label="Wedding navigation" class="nav-pages">
+    <a href="./index.html#story">Our Story</a>
+    <a href="./the-day.html">The Day</a>
+    <a href="./wedding-party.html">Wedding Party</a>
+    <a href="./gallery.html">Gallery</a>
+    <a aria-current="page" href="./travel.html">Travel</a>
+    <a href="./registry.html">Registry</a>
+    <a href="./faq.html">FAQ</a>
+    <a class="nav-rsvp" href="./rsvp.html">RSVP</a>
    </nav>
-   <a class="nav-rsvp header-rsvp" href="./rsvp.html">
-    RSVP
-   </a>
   </header>
   <main id="main">
    <div class="page-heading">

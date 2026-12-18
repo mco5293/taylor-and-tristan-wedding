@@ -21,8 +21,8 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Lora:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=20261218-2">
-  <script src="./script.js?v=20261010-1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261218-3">
+  <script src="./script.js?v=20261218-3" defer></script>
 </head>
 
 <body class="wedding-day">
@@ -30,22 +30,20 @@
 
   <!-- Keep this navigation consistent across your other pages. -->
   <header class="site-header">
-    <a class="header-mark" href="./index.html" aria-label="Taylor and Tristan, home">
-      T<span>&amp;</span>T
-      <small>07.24.27</small>
-    </a>
-
-    <nav class="nav-pages" aria-label="Wedding navigation">
-      <a href="./index.html#story">Our Story</a>
-      <a href="./the-day.html" aria-current="page">The Day</a>
-      <a href="./wedding-party.html">Wedding Party</a>
-      <a href="./gallery.html">Gallery</a>
-      <a href="./travel.html">Travel</a>
-      <a href="./registry.html">Registry</a>
-      <a href="./faq.html">FAQ</a>
-    </nav>
-
-    <a class="nav-rsvp header-rsvp" href="./rsvp.html">RSVP</a>
+   <a class="header-mark" href="./index.html" aria-label="Taylor and Tristan, home">
+    T<span>&amp;</span>T<small>7.24.27</small>
+   </a>
+   <button class="menu-toggle" aria-controls="wedding-nav" aria-expanded="false" hidden>Menu</button>
+   <nav id="wedding-nav" aria-label="Wedding navigation" class="nav-pages">
+    <a href="./index.html#story">Our Story</a>
+    <a href="./the-day.html" aria-current="page">The Day</a>
+    <a href="./wedding-party.html">Wedding Party</a>
+    <a href="./gallery.html">Gallery</a>
+    <a href="./travel.html">Travel</a>
+    <a href="./registry.html">Registry</a>
+    <a href="./faq.html">FAQ</a>
+    <a class="nav-rsvp" href="./rsvp.html">RSVP</a>
+   </nav>
   </header>
 
   <main id="main">
@@ -53,7 +51,7 @@
     <!-- PAGE TITLE -->
     <section class="page-heading day-title-section" aria-labelledby="day-title">
       <div class="page-title-frame" data-day-reveal>
-        <h1 id="day-title">The Day</h1>
+        <h1 id="day-title"><span class="swash">The</span> Day</h1>
         <p>
           <time datetime="2027-07-24">Saturday, July 24, 2027</time>
         </p>
