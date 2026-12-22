@@ -20,17 +20,72 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 60000);
 document.addEventListener('visibilitychange', updateCountdown);
-/* EDIT: Map locations are configured in index.html, not here.
-   Empty locations deliberately remain inactive until you supply real details. */
-document.querySelectorAll('[data-map-query]').forEach((link) => {
-  const query = link.dataset.mapQuery.trim();
-  if (!query) return;
-  link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.removeAttribute('aria-disabled');
-  link.textContent = 'Explore this place ↗';
-});
+// Keep the location links usable even when the map service is unavailable.
+function initStoryMap() {
+  const view = document.getElementById('story-map');
+  if (!view || !window.L) return;
+  const reset = document.querySelector('.map-reset');
+  const stops = [...document.querySelectorAll('.story-stops a')];
+  const points = stops.map(a => a.dataset.point.split(',').map(Number));
+  const bounds = L.latLngBounds([[41.524, -90.578], ...points]); // Include Davenport, Iowa.
+  view.hidden = reset.hidden = false;
+  const map = L.map(view, { scrollWheelZoom: false, zoomSnap: 0.1, maxZoom: 18 });
+  const overview = () => {
+    map.closePopup();
+    map.fitBounds(bounds, { padding: [40, 60], animate: false });
+  };
+  overview();
+  reset.addEventListener('click', overview);
+  map.on('resize', overview);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+
+  stops.forEach((stop, i) => {
+    const caption = stop.querySelector('strong').textContent;
+    const card = document.createElement('div');
+    card.className = 'story-popup';
+    if (stop.dataset.photo) {
+      const photo = new Image();
+      photo.src = stop.dataset.photo;
+      photo.alt = stop.dataset.alt;
+      photo.onerror = () => photo.remove();
+      card.append(photo);
+    }
+    card.append(...Array.from(stop.children, el => el.cloneNode(true)));
+    const link = document.createElement('a');
+    link.href = stop.href;
+    link.textContent = 'Open in Google Maps ↗';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    card.append(link);
+    // Set the two neighboring Pennsylvania pins on opposite sides of their anchors.
+    const below = i === 1;
+    const marker = L.marker(points[i], {
+      title: caption,
+      icon: L.divIcon({
+        className: 'story-pin' + (below ? ' below' : ''),
+        html: '<span>' + (i + 1) + '</span>',
+        iconSize: [44, 44], iconAnchor: [22, below ? 0 : 44],
+        popupAnchor: [0, below ? 0 : -44]
+      })
+    }).addTo(map).bindPopup(card, { maxWidth: 210, autoPanPadding: [12, 18] });
+    marker.getElement().setAttribute('aria-label', caption);
+    stop.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      map.setView(points[i], 13, { animate: false });
+      marker.openPopup();
+      view.scrollIntoView({ block: 'center', behavior: 'instant' });
+      link.focus({ preventScroll: true });
+    });
+  });
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initStoryMap, { once: true });
+} else {
+  initStoryMap();
+}
 
 
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -119,7 +174,7 @@ document.addEventListener("gallery-ready", initializeGalleryViewer);
 /* One gentle reveal per element. Flowers keep their shared CSS opacity.
    Content stays visible if JavaScript is disabled or reduced motion is enabled. */
 (() => {
-  const selectors = '.page-title-frame, [data-day-reveal], .section-heading, .story-side, .story-center-photo, .our-story-signature, .countdown-display, .calendar-button, .party-heading, .party-card, .travel-intro, .hotel-card, .travel-info-card, .place-card, .memory-grid .photo-frame, .look-card, .registry > h2, .registry > p, .registry-card, .rsvp-inner, .gallery-tile';
+  const selectors = '.page-title-frame, [data-day-reveal], .section-heading, .story-side, .story-center-photo, .our-story-signature, .countdown-display, .calendar-button, .party-heading, .party-card, .travel-intro, .hotel-card, .travel-info-card, .memory-grid .photo-frame, .look-card, .registry > h2, .registry > p, .registry-card, .rsvp-inner, .gallery-tile';
   if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {

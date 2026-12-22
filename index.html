@@ -20,8 +20,10 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Lora:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
-  <link href="./styles.css?v=20261222-1" rel="stylesheet">
-  <script defer src="./script.js?v=20261218-5">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link href="./styles.css?v=20261222-2" rel="stylesheet">
+  <script defer src="./script.js?v=20261222-2">
   </script>
  </head>
  <body class="home-page">
@@ -205,67 +207,26 @@
        </h2>
       </div>
      </div>
-     <p class="section-lede">
-      The places that became part of our story.
-     </p>
-     <!-- EDIT: LOCAL MAP PINS. For each card, replace the description and put the exact place name AND address inside data-map-query="". The script enables its Google Maps link only after you supply a location. Example: data-map-query="Place Name, 123 Main St, City, PA". Do not use made-up locations. -->
-     <div class="places-grid">
-      <article class="place-card">
-       <figure class="place-photo">
-        <!-- EDIT: LOCATION PHOTO. Replace src with your place photo and describe it in alt. Future interactive-map stories can use the paragraph beneath this image. -->
-        <img alt="Location photo coming soon" decoding="async" height="600" loading="lazy" src="./assets/place-placeholder.svg" width="900">
-        <figcaption>
-         Coming soon
-        </figcaption>
-       </figure>
-       <h3>
-        Where we met
-       </h3>
-       <p>
-        Our first chapter. Location and story coming soon.
-       </p>
-       <a aria-disabled="true" class="travel-link" data-map-query="">
-        Location coming soon
-       </a>
-      </article>
-      <article class="place-card">
-       <figure class="place-photo">
-        <!-- EDIT: LOCATION PHOTO. Replace src with your place photo and describe it in alt. Future interactive-map stories can use the paragraph beneath this image. -->
-        <img alt="Location photo coming soon" decoding="async" height="600" loading="lazy" src="./assets/place-placeholder.svg" width="900">
-        <figcaption>
-         Coming soon
-        </figcaption>
-       </figure>
-       <h3>
-        Where he proposed
-       </h3>
-       <p>
-        The beginning of forever. Location and story coming soon.
-       </p>
-       <a aria-disabled="true" class="travel-link" data-map-query="">
-        Location coming soon
-       </a>
-      </article>
-      <article class="place-card">
-       <figure class="place-photo">
-        <!-- EDIT: LOCATION PHOTO. Replace src with your place photo and describe it in alt. Future interactive-map stories can use the paragraph beneath this image. -->
-        <img alt="Location photo coming soon" decoding="async" height="600" loading="lazy" src="./assets/place-placeholder.svg" width="900">
-        <figcaption>
-         Coming soon
-        </figcaption>
-       </figure>
-       <h3>
-        Our favorite coffee
-       </h3>
-       <p>
-        A little local favorite. Coffee shop details coming soon.
-       </p>
-       <a aria-disabled="true" class="travel-link" data-map-query="">
-        Location coming soon
-       </a>
-      </article>
+     <div class="story-atlas">
+      <div id="story-map" role="region" aria-label="Our story from Iowa to Pennsylvania" hidden></div>
+      <button type="button" class="map-reset" hidden>Show all places</button>
      </div>
-     <!-- OPTIONAL SHARED MAP: To show all three pins on one interactive map, create a public Google My Maps map, add your pins, choose Embed on my site, and paste the supplied iframe below. Include title="Taylor and Tristan's favorite places" and loading="lazy" on the iframe. Individual map links above work without an embedded map or API key. -->
+     <!-- EDIT: Add a photo path to data-photo and a description to data-alt for each pin.
+          Copy a link to add another place. Coordinates are latitude,longitude. -->
+     <div class="story-stops">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Bishop+Carroll+Catholic+High+School+Ebensburg+PA"
+         data-point="40.48639,-78.73583" data-photo="" data-alt="">
+       <strong>Where we met</strong>
+       <span>Bishop Carroll Catholic High School</span>
+       <span>Ebensburg, PA</span>
+      </a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Mount+Washington+Pittsburgh+PA"
+         data-point="40.428,-80.011" data-photo="" data-alt="">
+       <strong>She said yes</strong>
+       <span>Mount Washington</span>
+       <span>Pittsburgh, PA</span>
+      </a>
+     </div>
     </section>
    </div>
   </main>
