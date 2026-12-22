@@ -1,22 +1,34 @@
 /* Taylor & Tristan — shared styles for all eight pages.
-   Sky blue #82C8E5, metallic gold, Manrope, and Cormorant Garamond. */
+   Sky blue satin, metallic gold, Manrope, and Cormorant Garamond. */
 :root {
   /* Wedding palette — change these values to adjust every page. */
-  --sky: #82C8E5;
-  --sky-light: #87CEEB;
+  --sky: #C1D7E1;
+  --sky-fold: #90ACB7;
+  --sky-pearl: #F3FAFC;
+  --navy: #203952;
+  --sky-light: #CCE3EE;
   --paper: #FFFAF1;
   --ink: #322E2A;
   --muted: #49433D;
-  --line: #BE9C54;
+  --line: #B99B60;
   --gold: #73531F;
   --gold-accent: #C9A557;
   --blue: var(--sky);
-  --blue-light: #E2F5FB;
-  --cover-title: var(--ink);
+  --blue-light: #E7F2F6;
+  --cover-title: var(--navy);
   --cover-copy: var(--ink);
-  --satin: linear-gradient(115deg, var(--sky) 3%, var(--sky-light) 30%, #C5ECFA 60%, var(--sky) 98%);
-  --cover-fade: linear-gradient(90deg, var(--sky) 30%, color-mix(in srgb, var(--sky) 97%, transparent) 40%, color-mix(in srgb, var(--sky) 94%, transparent) 47%, transparent 69%);
-  --phone-fade: linear-gradient(180deg, transparent 26%, color-mix(in srgb, var(--sky) 20%, transparent) 39%, var(--sky) 62%);
+  /* Wide, curved reflections follow the folds in the dress references. */
+  --satin:
+    radial-gradient(ellipse 82% 160% at 8% -72%, #ffffff00 56%, #ffffff70 65%, #ffffff00 75%),
+    linear-gradient(112deg, var(--sky) 4%, var(--sky-light) 27%, var(--sky-pearl) 37%, var(--sky) 51%, #B0C6D0 70%, var(--sky-light) 93%);
+  --silk-mesh:
+    radial-gradient(ellipse 58% 123% at 3% 114%, transparent 53%, #ffffff70 63%, transparent 72%),
+    radial-gradient(ellipse 58% 96% at 60% -29%, transparent 51%, #90acb750 67%, transparent 85%),
+    radial-gradient(ellipse 40% 73% at 12% 18%, var(--sky-light), transparent),
+    radial-gradient(ellipse 43% 85% at 84% 68%, #edf9ffb8, transparent),
+    var(--sky);
+  --cover-fade: linear-gradient(90deg, #000 36%, #000f 43%, #000e 48%, #0007 56%, #0001 65%, transparent 69%);
+  --phone-fade: linear-gradient(180deg, transparent 29%, #0002 38%, #000a 50%, #000 61%);
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Manrope", Arial, sans-serif;
   --gold-shine: linear-gradient(115deg, #8e681c 0%, #d5ad35 19%, #fff0a0 35%, #c49b26 48%, #ffe99a 65%, #ad8225 83%, #ecd06b 100%);
@@ -183,7 +195,7 @@ body.wedding-day {
 }
 
 body.wedding-day main {
-  --day-blue: var(--blue-light);
+  --day-blue: var(--satin);
   --day-ivory: var(--paper);
   --day-ink: var(--ink);
   --day-gold: var(--gold);
@@ -309,7 +321,8 @@ body.wedding-day .day-agenda-dot {
   margin: 0;
   border: 0;
   border-radius: 50%;
-  background: linear-gradient(120deg, #a67c25, #f1d778, #ad852c);
+  background: var(--satin);
+  outline: 1px solid var(--gold);
   box-shadow: 0 0 0 5px var(--day-ivory);
 }
 
@@ -327,7 +340,7 @@ body.wedding-day .day-agenda p {
   font-family: "Manrope", Arial, sans-serif;
   font-size: 12px;
   line-height: 1.7;
-  color: #49433d;
+  color: var(--muted);
 }
 
 /* Alternating venue layouts */
@@ -385,7 +398,7 @@ body.wedding-day .day-printed-address {
   font-size: 14px;
   font-style: normal;
   line-height: 1.9;
-  color: #49433d;
+  color: var(--muted);
 }
 
 body.wedding-day .day-time-details {
@@ -428,7 +441,7 @@ body.wedding-day .day-evening-note {
   font-family: "Manrope", Arial, sans-serif;
   font-size: 12px;
   line-height: 1.8;
-  color: #49433d;
+  color: var(--muted);
 }
 
 /* Existing bridal lace asset around both photographs */
@@ -465,7 +478,7 @@ body.wedding-day .day-lace-photo img {
 :root {
   --font-script: "Pinyon Script", cursive;
   --footer-background: var(--satin);
-  --champagne: linear-gradient(135deg, #fffdf8, #f1e9dc);
+  --champagne: linear-gradient(135deg, var(--paper), var(--blue-light));
 }
 img { max-width: 100%; }
 button { font: inherit; cursor: pointer; }
@@ -1019,7 +1032,7 @@ body { background-image: var(--grain); }
 }
 
 .paper-section {
-  background-image: radial-gradient(ellipse 70% 360px at 12% 0%, #82c8e536, transparent 90%);
+  background-image: radial-gradient(ellipse 70% 360px at 12% 0%, #c1d7e16b, transparent 90%);
 }
 .paper-section:nth-child(even) {
   background-image: radial-gradient(ellipse 65% 390px at 95% 100%, #e8d6ad38, transparent 90%);
@@ -1030,8 +1043,9 @@ body { background-image: var(--grain); }
 .site-header {
   position: sticky; top: 0; z-index: 5;
   display: flex; flex-direction: column; align-items: center;
-  border-top: 4px solid var(--sky); border-bottom: 1px solid var(--line);
-  background: var(--paper); box-shadow: 0 4px 18px #322e2a0d;
+  border-top: 4px solid var(--sky-fold); border-bottom: 1px solid var(--line);
+  background: linear-gradient(105deg, var(--sky), var(--sky-light) 26%, #e6f3f8 48%, var(--sky) 83%, var(--sky-light));
+  box-shadow: 0 4px 18px #20395212;
   transition: transform 360ms cubic-bezier(.22,.7,.25,1);
 }
 .site-header.is-away:not(:has(:focus-visible)) { transform: translateY(calc(-100% - 20px)); }
@@ -1125,7 +1139,6 @@ body { background-image: var(--grain); }
   inset: 0;
   z-index: -1;
   background: linear-gradient(90deg, var(--sky) 46%, transparent 69%);
-  background: var(--cover-fade);
 }
 .photo-cover .page-title-frame, .photo-cover .rsvp-inner {
   width: 46%; margin: 0; padding: 0;
@@ -1153,10 +1166,7 @@ body { background-image: var(--grain); }
   }
   .rsvp.photo-cover { min-height: calc(100svh - var(--masthead)); padding-top: 270px; }
   .photo-cover .cover-image { width: 100%; height: 82%; }
-  .photo-cover::before {
-    background: linear-gradient(transparent 32%, var(--sky) 62%);
-    background: var(--phone-fade);
-  }
+
   .photo-cover .page-title-frame, .photo-cover .rsvp-inner { width: 100%; text-align: center; }
   .photo-cover .page-title-frame h1, .photo-cover .rsvp-inner h1 { font-size: clamp(42px, 11vw, 66px); }
   .photo-cover .page-title-frame > p, .photo-cover .rsvp-inner p:not(.rsvp-status) { margin: 12px auto 0; }
@@ -1179,23 +1189,15 @@ body { background-image: var(--grain); }
 .hero-photo { left: auto; width: 70%; }
 .hero-shade {
   background: linear-gradient(90deg, var(--sky) 46%, transparent 69%);
-  background: var(--cover-fade);
 }
 .hero-content { width: 44%; }
 .hero h1 { font-size: clamp(68px, 7.6vw, 116px); }
 .hero h1 em { display: block; font-size: .67em; line-height: 1; }
 .hero-announcement { font-size: clamp(15px, 1.35vw, 20px); text-wrap: balance; }
 .hero-bottom { right: auto; left: 25.36%; transform: translateX(-50%); }
-.photo-cover::before {
-  background-image: radial-gradient(ellipse 36% 100% at 7% 8%, #fffaf163, transparent), var(--cover-fade);
-}
-.hero-shade::after {
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(ellipse 36% 100% at 7% 8%, #fffaf163, transparent);
-}
 .countdown-band { background: var(--paper); border-block: 1px solid var(--line); }
 .bridesmaids-group, .faq details[open] summary, .hotel-gallery {
-  background: linear-gradient(125deg, var(--blue-light), #fffefa 85%);
+  background: linear-gradient(125deg, var(--sky), var(--blue-light) 55%, var(--paper));
 }
 footer p { color: var(--ink); font-size: 14px; }
 footer .monogram span { color: #634414; }
@@ -1217,11 +1219,87 @@ footer .monogram span { color: #634414; }
   .hero-shade, .rsvp.photo-cover::before {
     background: linear-gradient(180deg, transparent 28%, var(--sky) 55%);
   }
-  .hero-shade::after { content: none; }
+
   .photo-cover::before {
     background: linear-gradient(180deg, transparent 26%, var(--sky) 65%);
-    background: var(--phone-fade);
+
   }
   .rsvp.photo-cover .cover-image { height: 65%; }
   .rsvp.photo-cover { min-height: max(680px, calc(100svh - var(--masthead))); }
+}
+
+/* The photo fades through a single mask so all highlights end together. */
+@supports (mask-image: linear-gradient(black, transparent)) or (-webkit-mask-image: linear-gradient(black, transparent)) {
+  .hero-shade, .photo-cover::before, .rsvp.photo-cover::before {
+    background: var(--silk-mesh);
+    -webkit-mask-image: var(--cover-fade);
+    mask-image: var(--cover-fade);
+    pointer-events: none;
+  }
+  .gallery-page .photo-cover::before, .wedding-party-page .photo-cover::before {
+    background: var(--satin);
+  }
+  @media (max-width: 760px) {
+    .hero-shade, .photo-cover::before, .rsvp.photo-cover::before {
+      -webkit-mask-image: var(--phone-fade);
+      mask-image: var(--phone-fade);
+    }
+    .hero-shade, .rsvp.photo-cover::before {
+      --phone-fade: linear-gradient(180deg, transparent 24%, #0004 35%, #000 52%);
+    }
+  }
+}
+.header-mark, .nav-pages a[aria-current], .hero-date, .hero-bottom,
+.party-heading h2, .registry-card h3, .story-side h3, .faq summary,
+body.wedding-day .day-agenda li > time, body.wedding-day .day-script-heading {
+  color: var(--navy);
+}
+.header-mark span, .nav-rsvp, .hero h1 em { color: #654919; }
+.nav-pages a[aria-current]::before { height: 2px; background: var(--navy); }
+.photo-cover .page-title-frame h1, .photo-cover .rsvp-inner h1, .hero h1 {
+  text-shadow: 0 1px 0 #ffffffab, 0 5px 16px #2039521a;
+}
+.photo-cover .page-title-frame > p::before {
+  content: ""; display: block; width: 66px; height: 1px;
+  margin-bottom: 18px; background: var(--gold-shine);
+}
+@media (max-width: 760px) {
+  .photo-cover .page-title-frame > p::before { margin: 0 auto 12px; }
+}
+.story-title-frame h2, .home-page .countdown-display strong { color: var(--navy); }
+/* Outlined satin lettering only at large sizes on ivory. */
+@supports ((background-clip: text) and (-webkit-text-stroke: 1px black)) {
+  .story-title-frame .swash, .home-page .countdown-display strong {
+    background: var(--satin);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-stroke: 1.2px var(--navy);
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 3px 3px #20395215);
+  }
+}
+.calendar-button, .faq details[open] summary, .photo-cover .rsvp-status {
+  background: var(--satin);
+  color: var(--navy);
+}
+.calendar-button, .photo-cover .rsvp-status {
+  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 4px #fffaf178, 0 5px 18px #20395214;
+}
+.photo-cover .rsvp-status { padding: 15px 20px; border-radius: 2px; }
+.calendar-icon, .calendar-date { color: var(--navy); }
+.registry-card, .look-card, .gallery-tile a, .faq details {
+  box-shadow: 0 0 0 3px var(--sky-light), 0 10px 28px -18px #20395255;
+}
+.registry-card { background: linear-gradient(155deg, var(--paper) 38%, var(--blue-light)); }
+.party-group .party-portrait:not(img) {
+  background: var(--satin); border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 6px #fffaf182;
+}
+.party-group .party-card-honor .party-portrait { outline: 2px solid var(--line); outline-offset: 3px; }
+@media (forced-colors: active) {
+  .story-title-frame .swash, .home-page .countdown-display strong {
+    color: CanvasText; -webkit-text-stroke: 0; filter: none;
+  }
 }
